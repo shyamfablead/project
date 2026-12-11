@@ -18,4 +18,4 @@ Route::get('/contact', function () {
 }); 
 Route::get('/services', function () {
     return 'Our Services: Web Development, App Development, SEO Optimization';
-})
+});
