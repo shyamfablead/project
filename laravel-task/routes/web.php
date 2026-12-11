@@ -15,4 +15,4 @@ Route::get('/about', function () {
 
 Route::get('/contact', function () {
     return 'Contact Us: 9876543210';
-});
+}); 
