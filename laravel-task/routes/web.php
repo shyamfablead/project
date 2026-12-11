@@ -16,3 +16,6 @@ Route::get('/about', function () {
 Route::get('/contact', function () {
     return 'Contact Us: 9876543210';
 }); 
+Route::get('/services', function () {
+    return 'Our Services: Web Development, App Development, SEO Optimization';
+})
