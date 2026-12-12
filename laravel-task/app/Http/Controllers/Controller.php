@@ -2,12 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\MessageService;
-
-class StudentController extends Controller
+abstract class Controller
 {
-    public function show(MessageService $message)
-    {
-        return $message->getMessage();
-    }
+    //
 }

@@ -22,9 +22,7 @@ Route::get('/services', function () {
     return 'Our Services: Web Development, App Development, SEO Optimization';
 });
 
-Route::get('/student', function () {
-    return 'Welcome Student';
-});
+Route::get('/student', [StudentController::class, 'show']);
 
 Route::get('/teacher', function () {
     return 'Welcome Teacher';
@@ -33,4 +31,3 @@ Route::get('/teacher', function () {
 Route::get('/developer', function () {
     return 'Welcome Developer';
 });
-Route::get('/student', [StudentController::class, 'show']);

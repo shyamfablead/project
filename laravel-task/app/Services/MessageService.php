@@ -8,4 +8,4 @@ class MessageService
     {
         return 'Hello from Message Service!';
     }
-};
+}
