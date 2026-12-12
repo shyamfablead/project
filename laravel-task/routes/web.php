@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\StudentController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -33,6 +33,4 @@ Route::get('/teacher', function () {
 Route::get('/developer', function () {
     return 'Welcome Developer';
 });
-use App\Http\Controllers\StudentController;
-
 Route::get('/student', [StudentController::class, 'show']);
