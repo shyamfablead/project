@@ -1,1 +1,0 @@
-<h1>Hello laravel 2</h1>
