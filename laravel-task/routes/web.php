@@ -6,6 +6,45 @@ use App\Http\Controllers\Usernam;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Show all notes
+Route::get('/notes', function () {
+    return 'All Notes';
+})->name('notes.index');
+
+// Show create note form
+Route::get('/notes/create', function () {
+    return 'Create Note Form';
+})->name('notes.create');
+
+// Store a new note
+Route::post('/notes', function () {
+    return 'Note Saved Successfully';
+})->name('notes.store');
+
+// Show one note
+Route::get('/notes/{id}', function ($id) {
+    return 'Showing Note: ' . $id;
+})->name('notes.show');
+
+// Show edit note form
+Route::get('/notes/{id}/edit', function ($id) {
+    return 'Edit Note: ' . $id;
+})->name('notes.edit');
+
+// Update a note
+Route::put('/notes/{id}', function ($id) {
+    return 'Note Updated: ' . $id;
+})->name('notes.update');
+
+// Delete a note
+Route::delete('/notes/{id}', function ($id) {
+    return 'Note Deleted: ' . $id;
+})->name('notes.destroy');
+
+Route::get('/notes-links', function () {
+    return view('notes');
+});
 /*
 Route::get('/home', function () {
     
