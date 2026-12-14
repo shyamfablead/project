@@ -2,32 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
-Route::get('/', function () {
-    return view('welcome');
-});
 
 Route::get('/home', function () {
-    return 'Welcome to My Home Page';
+    return view('home');
 });
 
-Route::get('/about', function () {
-    return 'Welcome to My About Page';
-});
 
-Route::get('/contact', function () {
-    return 'Contact Us: 9876543210';
-});
-
-Route::get('/services', function () {
-    return 'Our Services: Web Development, App Development, SEO Optimization';
-});
-
-Route::get('/student', [StudentController::class, 'show']);
-
-Route::get('/teacher', function () {
-    return 'Welcome Teacher';
-});
-
-Route::get('/developer', function () {
-    return 'Welcome Developer';
-});
