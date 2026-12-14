@@ -22,6 +22,6 @@ Route::get('/about', function (){
 
 Route::get('/user', [Usernam::class, 'index']);
 
-Route::get('name/{name}', [Usernam::class, 'show']);
+Route::get('/name', [Usernam::class, 'show']);
 
 Route::get('/helloworld', [Usernam::class, 'helloWorld']);

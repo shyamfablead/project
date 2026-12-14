@@ -3,18 +3,25 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class Usernam extends Controller
 {
     function index()
     {
-        // return "Shyam Gediya";
-        return view('controllerveiw');
+         return "Shyam Gediya";
+        //return view('controllerveiw');
     }
-    function show($name)
+    function show()
     {
+        // print_r("gfh");die;
+         $userdata = DB::table('users')->first();
+
+         $user = $userdata->name;
+
+        // $user = "Shubham";
         // return "Hello " . $name;
-        return view('controllerveiw', ['name' => $name]);
+        return view('controllerveiw', ['name' => $user]);
     }
     // how to view data in controller new view file
     function helloWorld(){
