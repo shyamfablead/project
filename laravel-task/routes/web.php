@@ -45,7 +45,20 @@ Route::delete('/notes/{id}', function ($id) {
 Route::get('/notes-links', function () {
     return view('notes');
 });
-/*
+
+Route::get('/user/{name?}', function ($name = 'Guest') {
+    return "<h1>Welcome " . $name . "</h1>";
+});
+
+Route::get('/user/{name?}', function ($name = 'Guest') {
+    return "Welcome " . $name;
+});
+Route::get('/student/profile', function () {
+    return 'Student Profile';
+})->name('student.profile');
+/* Route::get('/student/{id}', function ($id) {
+    return "Student ID: " . $id;
+});
 Route::get('/home', function () {
     
     return view('home');
