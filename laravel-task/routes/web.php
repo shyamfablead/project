@@ -6,7 +6,7 @@ use App\Http\Controllers\Usernam;
 Route::get('/', function () {
     return view('welcome');
 });
-
+/*
 Route::get('/home', function () {
     
     return view('home');
@@ -25,3 +25,4 @@ Route::get('/user', [Usernam::class, 'index']);
 Route::get('/name', [Usernam::class, 'show']);
 
 Route::get('/helloworld', [Usernam::class, 'helloWorld']);
+*/

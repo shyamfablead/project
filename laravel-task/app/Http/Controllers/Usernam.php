@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class Usernam extends Controller
 {
-    function index()
+    /*function index()
     {
          return "Shyam Gediya";
         //return view('controllerveiw');
@@ -26,5 +26,6 @@ class Usernam extends Controller
     // how to view data in controller new view file
     function helloWorld(){
         return view('solo.helloworld');
-    }
+    }*/
+    
 }
