@@ -47,4 +47,8 @@ class Usernam extends Controller
         // return "Hello " . $name;
         return view('controllerveiw', ['name' => $user]);
     }*/
+    function taskday8()
+    {
+        return "Hello Task for day8";
+    }
 }

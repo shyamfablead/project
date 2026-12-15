@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Usernam;
+use App\Http\Controllers\StudentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -82,3 +83,9 @@ Route::get('/helloworld', [Usernam::class, 'helloWorld']);
 
 Route::get('/shubham', [Usernam::class, 'shubham']);
 Route::get('/name', [Usernam::class, 'show']);
+Route::get('/taskday8', [Usernam::class, 'taskday8']);
+Route::redirect('/home', '/about');
+Route::get('/about', function (){
+    return view('about');
+});
+
