@@ -56,6 +56,7 @@ Route::get('/user/{name?}', function ($name = 'Guest') {
 Route::get('/student/profile', function () {
     return 'Student Profile';
 })->name('student.profile');
+
 /* Route::get('/student/{id}', function ($id) {
     return "Student ID: " . $id;
 });
@@ -78,3 +79,6 @@ Route::get('/name', [Usernam::class, 'show']);
 
 Route::get('/helloworld', [Usernam::class, 'helloWorld']);
 */
+
+Route::get('/shubham', [Usernam::class, 'shubham']);
+Route::get('/name', [Usernam::class, 'show']);

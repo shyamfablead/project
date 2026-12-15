@@ -27,5 +27,24 @@ class Usernam extends Controller
     function helloWorld(){
         return view('solo.helloworld');
     }*/
-    
+        
+    public function shubham()
+    {
+        $userdata = DB::table('users')->first();
+
+        $user = $userdata->name;
+
+        return view('shubham', ['name' => $user]);
+    }
+     /*function show()
+    {
+        // print_r("gfh");die;
+         $userdata = DB::table('users')->first();
+
+         $user = $userdata->name;
+
+        // $user = "Shubham";
+        // return "Hello " . $name;
+        return view('controllerveiw', ['name' => $user]);
+    }*/
 }
