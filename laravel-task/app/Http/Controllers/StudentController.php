@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
+
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -11,7 +13,11 @@ class StudentController extends Controller
      */
     public function index()
     {
-        return 'display all listing';
+        $user = new User();
+
+        $alldata = $user->get();
+
+        return $alldata;
     }
 
     /**
@@ -27,7 +33,32 @@ class StudentController extends Controller
      */
     public function store(Request $request)
     {
-        return 'store new resource';
+        
+        $name = $request->input('name');
+        $email = $request->input('email');
+        $password = $request->input('password');
+        //echo "Name: " . $name . "<br>";die;
+
+        $user = new User();
+        $user->name = $name;
+        $user->email = $email;
+        $user->password = bcrypt($password);
+        $user->email = $email;
+        $result = $user->save();
+
+            if($result == 1 || $result == true)
+            {
+                return "Data inserted successfully";
+
+            }else {
+                return "Data not inserted";
+
+            }
+
+
+
+
+        // return 'store new resource';
     }
 
     /**
@@ -35,6 +66,17 @@ class StudentController extends Controller
      */
     public function show(string $id)
     {
+        $user = new User();
+        $specificData = $user->where('id', $id)->first();
+
+        echo "<pre>";
+
+        print_r($specificData);
+        
+        echo "</pre>";
+
+        die;
+
         return 'display specific resource '. $id;
     }
 
@@ -43,6 +85,7 @@ class StudentController extends Controller
      */
     public function edit(string $id)
     {
+
         return 'edit specific resource'. $id;
     }
 
@@ -57,8 +100,31 @@ class StudentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        return 'delete specific resource'. $id;
+        $user = new User();
+
+        $result = $user->where('id', $id)->delete();
+
+        if($result == 1 || $result == true)
+        {
+            return "Data deleted successfully";
+
+        }else {
+            return "Data not deleted";
+
+        }
     }
+    // public function destroy($id)
+    // {
+    //     $student = User::find($id);
+
+    //     if (!$student) {
+    //         return 'Student not found';
+    //     }
+
+    //     $student->delete();
+
+    //     return 'Student deleted successfully';
+    // }
 }

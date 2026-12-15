@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Usernam;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\OfficeName;
 
 Route::get('/', function () {
     return view('welcome');
@@ -90,4 +91,20 @@ Route::get('/about', function (){
 });
 
 Route::resource('students', StudentController::class);
+//Route::delete('destroy/{id}', [StudentController::class, 'destroy/{id}']);
+Route::get('students/destroy/{id}', [StudentController::class, 'destroy']);
 
+
+Route::get('/test', function () {
+    return view('task');
+});
+
+// crate a route for the resource for the StudentController with the name 'students'
+
+Route::resource('office', OfficeName::class);
+
+Route::get('/officel', function(){
+    return view('officelogin');
+});
+
+Route::get('delete/{id}', [OfficeName::class, 'destroy']);
