@@ -7,48 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 class Usernam extends Controller
 {
-    /*function index()
+    function index()
     {
          return "Shyam Gediya";
         //return view('controllerveiw');
-    }
-    function show()
-    {
-        // print_r("gfh");die;
-         $userdata = DB::table('users')->first();
-
-         $user = $userdata->name;
-
-        // $user = "Shubham";
-        // return "Hello " . $name;
-        return view('controllerveiw', ['name' => $user]);
-    }
-    // how to view data in controller new view file
-    function helloWorld(){
-        return view('solo.helloworld');
-    }*/
-        
-    public function shubham()
-    {
-        $userdata = DB::table('users')->first();
-
-        $user = $userdata->name;
-
-        return view('shubham', ['name' => $user]);
-    }
-     /*function show()
-    {
-        // print_r("gfh");die;
-         $userdata = DB::table('users')->first();
-
-         $user = $userdata->name;
-
-        // $user = "Shubham";
-        // return "Hello " . $name;
-        return view('controllerveiw', ['name' => $user]);
-    }*/
-    function taskday8()
-    {
-        return "Hello Task for day8";
     }
 }
