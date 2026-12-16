@@ -28,14 +28,14 @@ class Usernam extends Controller
         return view('solo.helloworld');
     }*/
         
-    public function shubham()
+    public function shubham($id)
     {
-        $userdata = DB::table('users')->first();
+        $user = DB::table('users')->where('id', $id)->first();
 
-        $user = $userdata->name;
-
-        return view('shubham', ['name' => $user]);
-    }
+        return view('shubham', ['user' => $user]);
+    } 
+    
+    
      /*function show()
     {
         // print_r("gfh");die;
@@ -47,8 +47,8 @@ class Usernam extends Controller
         // return "Hello " . $name;
         return view('controllerveiw', ['name' => $user]);
     }*/
-    function taskday8()
-    {
-        return "Hello Task for day8";
-    }
+    //function taskday8()
+    //{
+    //    return "Hello Task for day8";
+    //}
 }

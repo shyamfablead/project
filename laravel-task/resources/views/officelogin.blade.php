@@ -10,5 +10,6 @@
         <input type="password" name="password" placeholder="Enter Password" required>
         <input type="submit" value="Submit">
     </form>
+    
 </body>
 </html>

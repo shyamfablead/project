@@ -82,10 +82,11 @@ Route::get('/name', [Usernam::class, 'show']);
 Route::get('/helloworld', [Usernam::class, 'helloWorld']);
 */
 
-Route::get('/shubham', [Usernam::class, 'shubham']);
+//Route::get('/shubham', [Usernam::class, 'shubham']);
+Route::get('/shubham/{id}', [Usernam::class, 'shubham']);  
 Route::get('/name', [Usernam::class, 'show']);
 Route::get('/taskday8', [Usernam::class, 'taskday8']);
-Route::redirect('/home', '/about');
+//Route::redirect('/home', '/about');
 Route::get('/about', function (){
     return view('about');
 });
@@ -108,3 +109,10 @@ Route::get('/office', function(){
 });
 
 Route::get('delete/{id}', [OfficeName::class, 'destroy']);
+
+Route::get('edit', function(){
+    return view('app');
+});
+Route::get('/home', function(){
+    return view('components.home');
+});
