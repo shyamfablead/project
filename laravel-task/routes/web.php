@@ -2,109 +2,157 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Usernam;
-use App\Http\Controllers\StudentController;
-use App\Http\Controllers\OfficeName;
+
 
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/admin/notes', function () {
 
-// Show all notes
-Route::get('/notes', function () {
-    return 'All Notes';
-})->name('notes.index');
+    $notes = [
+        [
+            'title' => 'Learn Laravel',
+            'description' => 'Learn Blade layouts and components.',
+            'author' => 'Shyam'
+        ],
+        [
+            'title' => 'Practice PHP',
+            'description' => 'Practice PHP programming.',
+            'author' => 'Rahul'
+        ],
+        [
+            'title' => 'Learn MySQL',
+            'description' => 'Learn database queries.',
+            'author' => 'Amit'
+        ]
+    ];
 
-// Show create note form
-Route::get('/notes/create', function () {
-    return 'Create Note Form';
-})->name('notes.create');
+    return view('notes.index', ['note' => $notes]);
 
-// Store a new note
-Route::post('/notes', function () {
-    return 'Note Saved Successfully';
-})->name('notes.store');
+})->name('admin.notes.index');
 
-// Show one note
-Route::get('/notes/{id}', function ($id) {
-    return 'Showing Note: ' . $id;
-})->name('notes.show');
+Route::get('/admin/otes', function (){
 
-// Show edit note form
-Route::get('/notes/{id}/edit', function ($id) {
-    return 'Edit Note: ' . $id;
-})->name('notes.edit');
-
-// Update a note
-Route::put('/notes/{id}', function ($id) {
-    return 'Note Updated: ' . $id;
-})->name('notes.update');
-
-// Delete a note
-Route::delete('/notes/{id}', function ($id) {
-    return 'Note Deleted: ' . $id;
-})->name('notes.destroy');
-
-Route::get('/notes-links', function () {
-    return view('notes');
-});
-
-Route::get('/user/{name?}', function ($name = 'Guest') {
-    return "<h1>Welcome " . $name . "</h1>";
-});
-
-Route::get('/user/{name?}', function ($name = 'Guest') {
-    return "Welcome " . $name;
-});
-Route::get('/student/profile', function () {
-    return 'Student Profile';
-})->name('student.profile');
-
-/* Route::get('/student/{id}', function ($id) {
-    return "Student ID: " . $id;
-});
-Route::get('/home', function () {
+    $user =[
+        [
+        'title' => 'Learn JavaScript',
+        'description' => 'Practice JavaScript functions, events and DOM manipulation.',
+        'author' => 'Priya'
+    ],
+    [
+        'title' => 'Learn HTML & CSS',
+        'description' => 'Learn HTML structure and CSS styling to build web pages.',
+        'author' => 'Neha'
+    ],
+    [
+            'title' => 'Learn Laravel',
+            'description' => 'Learn Blade layouts and components.',
+            'author' => 'Shyam'
+        ],
+        [
+            'title' => 'Practice PHP',
+            'description' => 'Practice PHP programming.',
+            'author' => 'Rahul'
+        ],
+        [
+            'title' => 'Learn MySQL',
+            'description' => 'Learn database queries.',
+            'author' => 'Amit'
+        ]
+    ];    
     
-    return view('home');
+    return view('notes.user', ['user' => $user]);
+})->name('admin.notes.user');
+
+Route::get('/student', function () {
+    return view('student.studen');
 });
 
-Route::get('/about', function (){
-    return view('about');
-});
+Route::get('/home', function () {
 
-// Route::view('/home', 'home');
- 
-// Route::redirect('/home', '/about');
+    $homed = [
+        "1. Welcome Paragraph",
 
-Route::get('/user', [Usernam::class, 'index']);
+        "Welcome to the Student Management System! This platform helps you manage student information, organize courses, and keep track of student records in one place.",
 
-Route::get('/name', [Usernam::class, 'show']);
+        "2. About Student Management",
 
-Route::get('/helloworld', [Usernam::class, 'helloWorld']);
-*/
+        "Our Student Management System makes it easy to add, view, update, and manage student details.",
 
-Route::get('/shubham', [Usernam::class, 'shubham']);
-Route::get('/name', [Usernam::class, 'show']);
-Route::get('/taskday8', [Usernam::class, 'taskday8']);
-Route::redirect('/home', '/about');
-Route::get('/about', function (){
-    return view('about');
-});
+        "3. Dashboard Paragraph",
 
-Route::resource('students', StudentController::class);
-//Route::delete('destroy/{id}', [StudentController::class, 'destroy/{id}']);
-Route::get('students/destroy/{id}', [StudentController::class, 'destroy']);
+        "Manage your students, explore available courses, and keep all academic information organized.",
+
+        "4. Short Professional Paragraph",
+
+        "Your complete student management solution. Easily manage student records, courses, and academic information."
+    ];  
+     return view('menu.home', ['home' => $homed]);
+})->name('studen.menu.home');
+
+Route::get('/student/details', function () {
+
+    $students = [
+                [
+                    'name' => 'Shyam',
+                    'email' => 'shyam@gmail.com',
+                    'course' => 'Laravel'
+                ],
+                [
+                    'name' => 'Rahul',
+                    'email' => 'rahul@gmail.com',
+                    'course' => 'PHP'
+                ],
+                [
+                    'name' => 'Amit',
+                    'email' => 'amit@gmail.com',
+                    'course' => 'MySQL'
+                ],
+                [
+                    'name' => 'Priya',
+                    'email' => 'priya@gmail.com',
+                    'course' => 'JavaScript'
+                ],
+                [
+                    'name' => 'Neha',
+                    'email' => 'neha@gmail.com',
+                    'course' => 'HTML & CSS'
+                ]
+            ];
+    return view('menu.details', ['studnet' => $students]);
+})->name('studen.menu.details');
+
+Route::get('/teacher', function () {
+    $subjects = [
+    [
+        'name' => 'Mathematics',
+        'code' => 'MATH101',
+        'teacher' => 'Mr. Patel'
+    ],
+    [
+        'name' => 'Science',
+        'code' => 'SCI102',
+        'teacher' => 'Mrs. Sharma'
+    ],
+    [
+        'name' => 'English',
+        'code' => 'ENG103',
+        'teacher' => 'Mr. Rahul'
+    ],
+    [
+        'name' => 'Computer Science',
+        'code' => 'CS104',
+        'teacher' => 'Mr. Amit'
+    ],
+    [
+        'name' => 'Social Studies',
+        'code' => 'SS105',
+        'teacher' => 'Mrs. Priya'
+    ]
+    ];
+
+    return view('menu.subject', ['subject' => $subjects]);
+})->name('studen.menu.subject');
 
 
-Route::get('/test', function () {
-    return view('task');
-});
-
-// crate a route for the resource for the StudentController with the name 'students'
-
-Route::resource('office', OfficeName::class);
-
-Route::get('/officel', function(){
-    return view('officelogin');
-});
-
-Route::get('delete/{id}', [OfficeName::class, 'destroy']);
+?>
