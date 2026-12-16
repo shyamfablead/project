@@ -25,7 +25,7 @@ class OfficeName extends Controller
         $user->name = $name;
         $user->email = $email;
         $user->password = bcrypt($password);
-        $user->email = $email;
+
         $result = $user->save();
 
             if($result == 1 || $result == true)

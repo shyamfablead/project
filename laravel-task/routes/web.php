@@ -101,9 +101,9 @@ Route::get('/test', function () {
 
 // crate a route for the resource for the StudentController with the name 'students'
 
-Route::resource('office', OfficeName::class);
+Route::resource('officel', OfficeName::class);
 
-Route::get('/officel', function(){
+Route::get('/office', function(){
     return view('officelogin');
 });
 
