@@ -6,16 +6,13 @@ use Illuminate\Http\Request;
 
 class NoteController extends Controller
 {
-    // Display the Notes form
     public function create()
     {
         return view('notes.create');
     }
 
-    // Process submitted form
     public function store(Request $request)
     {
-        // Server-side validation
         $validated = $request->validate([
 
             'title' => 'required|string|max:255',
@@ -24,8 +21,6 @@ class NoteController extends Controller
 
         ]);
 
-        // For this exercise, we only validate.
-        // We are not saving notes in MySQL.
 
         return redirect()
             ->route('notes.create')

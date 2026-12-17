@@ -64,7 +64,6 @@
                         placeholder="Write your note here..."
                     >{{ old('description') }}</textarea>
 
-                    <!-- jQuery Character Counter -->
                     <p id="charCount" class="counter">
                         0 / 500 characters
                     </p>
