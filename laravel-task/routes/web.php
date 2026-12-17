@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Usernam;
 
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', function () 
+{
+    return view('layouts/admin');
 });
 Route::get('/admin/notes', function () {
 
@@ -28,10 +29,12 @@ Route::get('/admin/notes', function () {
     ];
 
     return view('notes.index', ['note' => $notes]);
+    // return view('notes.index', ['note']);
+
 
 })->name('admin.notes.index');
 
-Route::get('/admin/otes', function (){
+Route::get('/admin/user', function (){
 
     $user =[
         [
