@@ -33,7 +33,7 @@
             @endif
 
             <form action="{{ route('notes.store') }}" method="POST" id="noteForm">
-
+            
                 <div class="form-group">
 
                     <label for="title">Note Title</label>

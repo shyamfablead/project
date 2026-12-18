@@ -29,13 +29,40 @@ class NoteController extends Controller
             ->with('success', 'Note submitted successfully!');
     }
     public function show($id)
-{
-    $user = User::find($id);
+    {
+        $user = User::find($id);
 
-    if ($user) {
-        return $user;
-    } else {
-        return "User not found!";
+        if ($user) {
+            return $user;
+        } else {
+            return "User not found!";
+        }
+
     }
-}
-}
+//     public function store(Request $request)
+//     {
+//         $user = new User();
+
+//         $user->name = $request->name;
+//         $user->email = $request->email;
+//         $user->password = bcrypt($request->password);
+
+//         if ($user->save()) {
+//             return "User added successfully!";
+//         } else {
+//             return "User not added!";
+//         }
+//     }
+    // public function destroy($id)
+    // {
+    //     $note = Note::find($id);
+
+    //     if ($note) {
+    //         $note->delete();
+
+    //         return "Note deleted successfully!";
+    //     } else {
+    //         return "Note not found!";
+    //     }
+    // }
+ }
