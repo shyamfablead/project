@@ -165,3 +165,5 @@ Route::get('/notes/create', [NoteController::class, 'create'])
 
 Route::post('/notes', [NoteController::class, 'store'])
     ->name('notes.store');
+
+Route::get('/user/{id}', [NoteController::class, 'show']);

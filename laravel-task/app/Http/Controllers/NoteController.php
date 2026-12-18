@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
+
 
 class NoteController extends Controller
 {
@@ -26,4 +28,14 @@ class NoteController extends Controller
             ->route('notes.create')
             ->with('success', 'Note submitted successfully!');
     }
+    public function show($id)
+{
+    $user = User::find($id);
+
+    if ($user) {
+        return $user;
+    } else {
+        return "User not found!";
+    }
+}
 }
