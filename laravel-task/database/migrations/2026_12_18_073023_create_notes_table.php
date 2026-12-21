@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('notes', function (Blueprint $table) {
             $table->id();
+            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }
@@ -22,6 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('notes');
+       Schema::table('notes', function (Blueprint $table) {
+
+            $table->dropColumn('status');
+
+        });
     }
 };
