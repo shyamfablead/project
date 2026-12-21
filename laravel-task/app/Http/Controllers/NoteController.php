@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Note;
 
 
 class NoteController extends Controller
@@ -65,4 +66,10 @@ class NoteController extends Controller
     //         return "Note not found!";
     //     }
     // }
+    public function index()
+    {
+        $notes = Note::with('category')->get();
+
+        return view('notes.index', compact('notes'));
+    }
  }

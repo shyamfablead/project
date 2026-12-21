@@ -10,23 +10,28 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('notes', function (Blueprint $table) {
-            $table->id();
-            $table->string('status')->default('pending');
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('notes', function (Blueprint $table) {
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-       Schema::table('notes', function (Blueprint $table) {
+        $table->id();
 
-            $table->dropColumn('status');
+        $table->foreignId('category_id')
+              ->constrained()
+              ->cascadeOnDelete();
 
-        });
-    }
+        $table->string('title');
+
+        $table->text('description')->nullable();
+
+        $table->boolean('is_completed')->default(false);
+
+        $table->timestamps();
+
+    });
+}
+
+public function down(): void
+{
+    Schema::dropIfExists('notes');
+}
 };
