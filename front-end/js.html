@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <button onclick="window.alert(jsonData);">Alert</button>
+        <button onclick="only();;">Console</button>
+        <button onclick="window.alert(num);">Alert</button>
+        <script>
+            let user = {
+                name: "Shyam",
+                age: 22
+            };
+
+            // let jsonData = JSON.stringify(user);
+            let jsonData = "name : " + user["name"] + "\nagr : " + user["age"];
+
+            
+        </script>
+        <script>
+            // let data = {"name": "Shyam", "age": 22};
+
+            // console.log(data["name"]);
+            function only(){
+                let myPromise = new Promise(function (resolve, reject) {
+
+    let success = false;
+
+    if (success) {
+        resolve("Task completed");
+            } else {
+                reject("Task failed");
+            }
+        });
+
+        myPromise
+            .then(result => console.log(result))
+            .catch(error => console.log(error));
+            }
+            
+        </script>
+        <script>
+            try {
+
+    let result = " ";
+
+    console.log(result);
+
+} catch (error) {
+
+    console.log("Something went wrong");
+
+} finally {
+
+    console.log("Code completed");
+
+};
+        </script>
+        <script>
+            let num1 = 20;
+            let num2 = 10;
+
+            let num = "Addition: " + [num1 + num2] +
+              "\nsubtraction: " + [num1 - num2] +
+              "\nmultiplication: " + [num1 * num2] +
+              "\ndivision: " + [num1 / num2];
+    
+            
+
+        </script>
+    </body>
+</html>
