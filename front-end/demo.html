@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete JavaScript Practice Project</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1d4ed8;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 9px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input, select {
+            padding: 9px;
+            margin: 5px;
+        }
+
+        #output {
+            background: #e5e7eb;
+            padding: 15px;
+            min-height: 40px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Complete JavaScript Practice Project</h1>
+
+<!-- 1. VARIABLES -->
+<div class="box">
+    <h2>1. Variables</h2>
+
+    <button onclick="variables()">Run Variables</button>
+</div>
+
+<!-- 2. DATA TYPES -->
+<div class="box">
+    <h2>2. Data Types</h2>
+
+    <button onclick="dataTypes()">Check Data Types</button>
+</div>
+
+<!-- 3. OPERATORS -->
+<div class="box">
+    <h2>3. Operators</h2>
+
+    <button onclick="operators()">Calculate</button>
+</div>
+
+<!-- 4. CONDITIONS -->
+<div class="box">
+    <h2>4. If Else Conditions</h2>
+
+    <input type="number" id="age" placeholder="Enter age">
+
+    <button onclick="checkAge()">Check Age</button>
+</div>
+
+<!-- 5. SWITCH -->
+<div class="box">
+    <h2>5. Switch Statement</h2>
+
+    <select id="day">
+        <option value="1">Monday</option>
+        <option value="2">Tuesday</option>
+        <option value="3">Wednesday</option>
+        <option value="4">Thursday</option>
+        <option value="5">Friday</option>
+    </select>
+
+    <button onclick="checkDay()">Check Day</button>
+</div>
+
+<!-- 6. LOOPS -->
+<div class="box">
+    <h2>6. Loops</h2>
+
+    <button onclick="forLoop()">For Loop</button>
+    <button onclick="whileLoop()">While Loop</button>
+    <button onclick="doWhileLoop()">Do While Loop</button>
+</div>
+
+<!-- 7. FUNCTIONS -->
+<div class="box">
+    <h2>7. Functions</h2>
+
+    <button onclick="normalFunction()">Normal Function</button>
+    <button onclick="arrowFunction()">Arrow Function</button>
+</div>
+
+<!-- 8. ARRAYS -->
+<div class="box">
+    <h2>8. Arrays</h2>
+
+    <button onclick="arrayExample()">Array Example</button>
+</div>
+
+<!-- 9. ARRAY METHODS -->
+<div class="box">
+    <h2>9. Array Methods</h2>
+
+    <button onclick="arrayMethods()">Run Array Methods</button>
+</div>
+
+<!-- 10. OBJECTS -->
+<div class="box">
+    <h2>10. Objects</h2>
+
+    <button onclick="objectExample()">Show Object</button>
+</div>
+
+<!-- 11. OBJECT DESTRUCTURING -->
+<div class="box">
+    <h2>11. Destructuring</h2>
+
+    <button onclick="destructuring()">Run Destructuring</button>
+</div>
+
+<!-- 12. SPREAD OPERATOR -->
+<div class="box">
+    <h2>12. Spread Operator</h2>
+
+    <button onclick="spreadOperator()">Run Spread</button>
+</div>
+
+<!-- 13. REST OPERATOR -->
+<div class="box">
+    <h2>13. Rest Operator</h2>
+
+    <button onclick="restOperator(10,20,30,40)">Run Rest</button>
+</div>
+
+<!-- 14. STRING METHODS -->
+<div class="box">
+    <h2>14. String Methods</h2>
+
+    <button onclick="stringMethods()">Run String Methods</button>
+</div>
+
+<!-- 15. MATH METHODS -->
+<div class="box">
+    <h2>15. Math Methods</h2>
+
+    <button onclick="mathMethods()">Run Math Methods</button>
+</div>
+
+<!-- 16. DATE -->
+<div class="box">
+    <h2>16. Date</h2>
+
+    <button onclick="dateExample()">Show Date</button>
+</div>
+
+<!-- 17. DOM -->
+<div class="box">
+    <h2>17. DOM Manipulation</h2>
+
+    <p id="demo">Old Text</p>
+
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="changeColor()">Change Color</button>
+</div>
+
+<!-- 18. EVENTS -->
+<div class="box">
+    <h2>18. Events</h2>
+
+    <button id="eventButton">Click Event</button>
+</div>
+
+<!-- 19. FORM -->
+<div class="box">
+    <h2>19. Form Validation</h2>
+
+    <input type="text" id="username" placeholder="Enter name">
+
+    <input type="email" id="useremail" placeholder="Enter email">
+
+    <button onclick="validateForm()">Submit</button>
+</div>
+
+<!-- 20. JSON -->
+<div class="box">
+    <h2>20. JSON</h2>
+
+    <button onclick="jsonExample()">JSON Stringify</button>
+    <button onclick="jsonParse()">JSON Parse</button>
+</div>
+
+<!-- 21. LOCAL STORAGE -->
+<div class="box">
+    <h2>21. Local Storage</h2>
+
+    <input type="text" id="saveName" placeholder="Enter name">
+
+    <button onclick="saveData()">Save</button>
+    <button onclick="getData()">Get Data</button>
+    <button onclick="removeData()">Remove Data</button>
+</div>
+
+<!-- 22. PROMISE -->
+<div class="box">
+    <h2>22. Promise</h2>
+
+    <button onclick="promiseExample()">Run Promise</button>
+</div>
+
+<!-- 23. ASYNC AWAIT -->
+<div class="box">
+    <h2>23. Async Await</h2>
+
+    <button onclick="asyncExample()">Run Async</button>
+</div>
+
+<!-- 24. TRY CATCH -->
+<div class="box">
+    <h2>24. Try Catch Finally</h2>
+
+    <button onclick="tryCatch()">Run Try Catch</button>
+</div>
+
+<!-- 25. CLASS -->
+<div class="box">
+    <h2>25. Classes and Objects</h2>
+
+    <button onclick="classExample()">Run Class</button>
+</div>
+
+<!-- 26. MAP -->
+<div class="box">
+    <h2>26. Map Object</h2>
+
+    <button onclick="mapExample()">Run Map</button>
+</div>
+
+<!-- 27. SET -->
+<div class="box">
+    <h2>27. Set Object</h2>
+
+    <button onclick="setExample()">Run Set</button>
+</div>
+
+<!-- 28. CALLBACK -->
+<div class="box">
+    <h2>28. Callback Function</h2>
+
+    <button onclick="callbackExample()">Run Callback</button>
+</div>
+
+<!-- 29. FILTER -->
+<div class="box">
+    <h2>29. Filter Students</h2>
+
+    <button onclick="filterStudents()">Show Passed Students</button>
+</div>
+
+<!-- 30. FIND -->
+<div class="box">
+    <h2>30. Find Student</h2>
+
+    <button onclick="findStudent()">Find Student</button>
+</div>
+
+<!-- 31. REDUCE -->
+<div class="box">
+    <h2>31. Reduce</h2>
+
+    <button onclick="reduceExample()">Calculate Total</button>
+</div>
+
+<!-- 32. OUTPUT -->
+<div class="box">
+    <h2>Output</h2>
+
+    <div id="output">Your result will appear here.</div>
+
+    <button onclick="clearOutput()">Clear Output</button>
+</div>
+
+
+<script>
+
+// =====================================
+// 1. VARIABLES
+// =====================================
+
+function variables() {
+
+    var name = "Shyam";
+
+    let age = 22;
+
+    const city = "Surat";
+
+    show(name + "\n" + age + "\n" + city);
+
+}
+
+
+// =====================================
+// 2. DATA TYPES
+// =====================================
+
+function dataTypes() {
+
+    let name = "Shyam";
+
+    let age = 22;
+
+    let marks = 85.5;
+
+    let passed = true;
+
+    let value = null;
+
+    show(
+        typeof name + "\n" +
+        typeof age + "\n" +
+        typeof marks + "\n" +
+        typeof passed + "\n" +
+        typeof value
+    );
+
+}
+
+
+// =====================================
+// 3. OPERATORS
+// =====================================
+
+function operators() {
+
+    let num1 = 20;
+
+    let num2 = 10;
+
+    let result =
+        "Addition: " + (num1 + num2) +
+        "\nSubtraction: " + (num1 - num2) +
+        "\nMultiplication: " + (num1 * num2) +
+        "\nDivision: " + (num1 / num2) +
+        "\nModulus: " + (num1 % num2);
+
+    show(result);
+
+}
+
+
+// =====================================
+// 4. IF ELSE
+// =====================================
+
+function checkAge() {
+
+    let age = Number(document.getElementById("age").value);
+
+    if (age >= 18) {
+
+        show("You are eligible.");
+
+    } else {
+
+        show("You are not eligible.");
+
+    }
+
+}
+
+
+// =====================================
+// 5. SWITCH
+// =====================================
+
+function checkDay() {
+
+    let day = Number(document.getElementById("day").value);
+
+    switch (day) {
+
+        case 1:
+            show("Monday");
+            break;
+
+        case 2:
+            show("Tuesday");
+            break;
+
+        case 3:
+            show("Wednesday");
+            break;
+
+        case 4:
+            show("Thursday");
+            break;
+
+        case 5:
+            show("Friday");
+            break;
+
+        default:
+            show("Invalid day");
+
+    }
+
+}
+
+
+// =====================================
+// 6. LOOPS
+// =====================================
+
+function forLoop() {
+
+    let result = "";
+
+    for (let i = 1; i <= 5; i++) {
+
+        result += i + "\n";
+
+    }
+
+    show(result);
+
+}
+
+
+function whileLoop() {
+
+    let i = 1;
+
+    let result = "";
+
+    while (i <= 5) {
+
+        result += i + "\n";
+
+        i++;
+
+    }
+
+    show(result);
+
+}
+
+
+function doWhileLoop() {
+
+    let i = 1;
+
+    let result = "";
+
+    do {
+
+        result += i + "\n";
+
+        i++;
+
+    } while (i <= 5);
+
+    show(result);
+
+}
+
+
+// =====================================
+// 7. FUNCTIONS
+// =====================================
+
+function normalFunction() {
+
+    function add(a, b) {
+
+        return a + b;
+
+    }
+
+    show(add(10, 20));
+
+}
+
+
+function arrowFunction() {
+
+    const add = (a, b) => a + b;
+
+    show(add(20, 30));
+
+}
+
+
+// =====================================
+// 8. ARRAYS
+// =====================================
+
+function arrayExample() {
+
+    let students = [
+        "Shyam",
+        "Rahul",
+        "Amit",
+        "Priya"
+    ];
+
+    show(students);
+
+}
+
+
+// =====================================
+// 9. ARRAY METHODS
+// =====================================
+
+function arrayMethods() {
+
+    let numbers = [10, 20, 30, 40, 50];
+
+    let result = "";
+
+    result += "Push: " + numbers.push(60) + "\n";
+
+    result += "Pop: " + numbers.pop() + "\n";
+
+    result += "Includes: " + numbers.includes(70) + "\n";
+
+    result += "Index: " + numbers.indexOf(30) + "\n";
+
+    result += "Join: " + numbers.join("-") + "\n";
+
+    result += "Slice: " + numbers.slice(0, 2) + "\n";
+
+    show(result);
+
+}
+
+
+// =====================================
+// 10. OBJECTS
+// =====================================
+
+function objectExample() {
+
+    let user = {
+
+        name: "Shyam",
+
+        age: 22,
+
+        city: "Surat"
+
+    };
+
+    show(
+        "Name: " + user.name +
+        "\nAge: " + user["age"] +
+        "\nCity: " + user.city
+    );
+
+}
+
+
+// =====================================
+// 11. DESTRUCTURING
+// =====================================
+
+function destructuring() {
+
+    let user = {
+
+        name: "Shyam",
+
+        age: 22
+
+    };
+
+    let { name, age } = user;
+
+    show(name + "\n" + age);
+
+}
+
+
+// =====================================
+// 12. SPREAD OPERATOR
+// =====================================
+
+function spreadOperator() {
+
+    let first = [10, 20, 30];
+
+    let second = [40, 50, 60];
+
+    let third = [...first, ...second];
+
+    show(third);
+
+}
+
+
+// =====================================
+// 13. REST OPERATOR
+// =====================================
+
+function restOperator(...numbers) {
+
+    show(numbers);
+
+}
+
+
+// =====================================
+// 14. STRING METHODS
+// =====================================
+
+function stringMethods() {
+
+    let name = "JavaScript Learning";
+
+    let result =
+        "Length: " + name.length +
+        "\nUppercase: " + name.toUpperCase() +
+        "\nLowercase: " + name.toLowerCase() +
+        "\nIncludes: " + name.includes("Script") +
+        "\nReplace: " + name.replace("Learning", "Project") +
+        "\nSubstring: " + name.substring(0, 10);
+
+    show(result);
+
+}
+
+
+// =====================================
+// 15. MATH METHODS
+// =====================================
+
+function mathMethods() {
+
+    let result =
+        "Round: " + Math.round(10.5) +
+        "\nFloor: " + Math.floor(10.9) +
+        "\nCeil: " + Math.ceil(10.1) +
+        "\nSquare Root: " + Math.sqrt(25) +
+        "\nPower: " + Math.pow(2, 3) +
+        "\nRandom: " + Math.random();
+
+    show(result);
+
+}
+
+
+// =====================================
+// 16. DATE
+// =====================================
+
+function dateExample() {
+
+    let today = new Date();
+
+    show(
+        "Date: " + today.toDateString() +
+        "\nTime: " + today.toLocaleTimeString() +
+        "\nYear: " + today.getFullYear() +
+        "\nMonth: " + (today.getMonth() + 1)
+    );
+
+}
+
+
+// =====================================
+// 17. DOM MANIPULATION
+// =====================================
+
+function changeText() {
+
+    document.getElementById("demo").innerHTML =
+        "JavaScript text changed!";
+
+}
+
+
+function changeColor() {
+
+    document.getElementById("demo").style.color = "red";
+
+}
+
+
+// =====================================
+// 18. EVENTS
+// =====================================
+
+document.getElementById("eventButton")
+    .addEventListener("click", function() {
+
+        show("Button clicked successfully!");
+
+    });
+
+
+// =====================================
+// 19. FORM VALIDATION
+// =====================================
+
+function validateForm() {
+
+    let name = document.getElementById("username").value;
+
+    let email = document.getElementById("useremail").value;
+
+    if (name.trim() === "") {
+
+        show("Please enter your name.");
+
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        show("Please enter a valid email.");
+
+    } else {
+
+        show("Form submitted successfully!");
+
+    }
+
+}
+
+
+// =====================================
+// 20. JSON
+// =====================================
+
+let user = {
+
+    name: "Shyam",
+
+    age: 22
+
+};
+
+
+function jsonExample() {
+
+    let jsonData = JSON.stringify(user);
+
+    show(jsonData);
+
+}
+
+
+function jsonParse() {
+
+    let jsonData = '{"name":"Shyam","age":22}';
+
+    let data = JSON.parse(jsonData);
+
+    show(data.name + "\n" + data.age);
+
+}
+
+
+// =====================================
+// 21. LOCAL STORAGE
+// =====================================
+
+function saveData() {
+
+    let name = document.getElementById("saveName").value;
+
+    localStorage.setItem("username", name);
+
+    show("Data saved successfully!");
+
+}
+
+
+function getData() {
+
+    let name = localStorage.getItem("username");
+
+    show(name ?? "No data found.");
+
+}
+
+
+function removeData() {
+
+    localStorage.removeItem("username");
+
+    show("Data removed!");
+
+}
+
+
+// =====================================
+// 22. PROMISE
+// =====================================
+
+function promiseExample() {
+
+    let myPromise = new Promise(function(resolve, reject) {
+
+        let success = true;
+
+        if (success) {
+
+            resolve("Task completed!");
+
+        } else {
+
+            reject("Task failed!");
+
+        }
+
+    });
+
+    myPromise
+        .then(result => show(result))
+        .catch(error => show(error));
+
+}
+
+
+// =====================================
+// 23. ASYNC AWAIT
+// =====================================
+
+function waitTask() {
+
+    return new Promise(resolve => {
+
+        setTimeout(() => {
+
+            resolve("Async task completed!");
+
+        }, 2000);
+
+    });
+
+}
+
+
+async function asyncExample() {
+
+    show("Please wait...");
+
+    let result = await waitTask();
+
+    show(result);
+
+}
+
+
+// =====================================
+// 24. TRY CATCH FINALLY
+// =====================================
+
+function tryCatch() {
+
+    try {
+
+        let result = 10 / 0;
+
+        if (!Number.isFinite(result)) {
+
+            throw new Error("Invalid calculation!");
+
+        }
+
+        show(result);
+
+    } catch (error) {
+
+        show("Error: " + error.message);
+
+    } finally {
+
+        console.log("Code completed.");
+
+    }
+
+}
+
+
+// =====================================
+// 25. CLASSES
+// =====================================
+
+function classExample() {
+
+    class Student {
+
+        constructor(name, age) {
+
+            this.name = name;
+
+            this.age = age;
+
+        }
+
+        display() {
+
+            return this.name + " " + this.age;
+
+        }
+
+    }
+
+    let student1 = new Student("Shyam", 22);
+
+    show(student1.display());
+
+}
+
+
+// =====================================
+// 26. MAP
+// =====================================
+ 
+function mapExample() {
+
+    let student = new Map();
+
+    student.set("name", "Shyam");
+
+    student.set("age", 22);
+
+    student.set("city", "Surat");
+
+    show(
+        student.get("name") +
+        "\n" + student.get("age") +
+        "\n" + student.get("city")
+    );
+
+}
+
+
+// =====================================
+// 27. SET
+// =====================================
+
+function setExample() {
+
+    let numbers = new Set([10, 20, 20, 30, 30, 40]);
+
+    show([...numbers]);
+
+}
+
+
+// =====================================
+// 28. CALLBACK
+// =====================================
+
+function calculate(a, b, callback) {
+
+    let result = a + b;
+
+    callback(result);
+
+}
+
+
+function callbackExample() {
+
+    calculate(10, 20, function(result) {
+
+        show("Result: " + result);
+
+    });
+
+}
+
+
+// =====================================
+// 29. FILTER
+// =====================================
+
+function filterStudents() {
+
+    let students = [
+
+        { name: "Shyam", marks: 80 },
+
+        { name: "Rahul", marks: 30 },
+
+        { name: "Amit", marks: 65 },
+
+        { name: "Priya", marks: 90 }
+
+    ];
+
+    let passed = students.filter(student => student.marks >= 35);
+
+    show(passed.map(student => student.name));
+
+}
+
+
+// =====================================
+// 30. FIND
+// =====================================
+
+function findStudent() {
+
+    let students = [
+
+        { name: "Shyam", age: 22 },
+
+        { name: "Rahul", age: 23 },
+
+        { name: "Amit", age: 24 }
+
+    ];
+
+    let result = students.find(student => student.name === "Rahul");
+
+    show(result ? result.name + " " + result.age : "Not found");
+
+}
+
+
+// =====================================
+// 31. REDUCE
+// =====================================
+
+function reduceExample() {
+
+    let numbers = [10, 20, 30, 40];
+
+    let total = numbers.reduce((sum, number) => {
+
+        return sum + number;
+
+    }, 0);
+
+    show("Total: " + total);
+
+}
+
+
+// =====================================
+// OUTPUT FUNCTION
+// =====================================
+
+function show(result) {
+
+    document.getElementById("output").textContent =
+        typeof result === "object" && result !== null
+            ? JSON.stringify(result, null, 2)
+            : String(result);
+
+}
+
+
+function clearOutput() {
+
+    document.getElementById("output").textContent = "";
+
+}
+
+</script>
+
+</body>
+</html>
