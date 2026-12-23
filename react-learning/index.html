@@ -18,20 +18,50 @@
 
     <script type="module">
 
-        import React from "react";
+        import React, { useState } from "react";
         import { createRoot } from "react-dom/client";
 
-        function App() {
+        // Student Component
+        function Student(props) {
             return React.createElement(
-                "h1",
+                "h2",
                 null,
-                "Hello! My First React App"
+                "Student Name: " + props.name
             );
         }
 
-        const root = createRoot(
-            document.getElementById("root")
-        );
+        // App Component
+        function App() {
+
+            // useState
+            const [count, setCount] = useState(0);
+
+            return React.createElement(
+                React.Fragment,
+                null,
+
+                React.createElement(Student, { name: "Shyam" }),
+                React.createElement(Student, { name: "Rahul" }),
+                React.createElement(Student, { name: "Amit" }),
+
+                React.createElement("h1", null, "Counter: " + count),
+
+                React.createElement(
+                    "button",
+                    { onClick: () => setCount(count + 1) },
+                    "Increase"
+                ),
+
+                React.createElement(
+                    "button",
+                    { onClick: () => setCount(count - 1) },
+                    "Decrease"
+                )
+            );
+        }
+
+        // Display App
+        const root = createRoot(document.getElementById("root"));
 
         root.render(React.createElement(App));
 
