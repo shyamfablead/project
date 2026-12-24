@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React using CDN</title>
+
+    <!-- React library -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <!-- React DOM library -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel library for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- CSS Styling -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #dceaff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .main {
+            display: flex;
+            gap: 10px;
+            min-height: 70vh;
+            margin-bottom: 14px;
+        }
+
+        .sidebar {
+            background-color: #e5f3e8;
+            padding: 14px;
+            border-radius: 10px;
+            width: 35%;
+        }
+
+        .content {
+            background-color: #fff0d8;
+            padding: 14px;
+            border-radius: 10px;
+            flex: 1;
+        }
+
+        .footer {
+            background-color: #eadfff;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="rout"></div>
+
+    <script type="text/babel">
+
+        function Header() {
+            return (
+                <div className="header">
+                    <h1>HEADER</h1>
+                </div>
+            );
+        }
+
+        function Side() {
+            return (
+                <div className="sidebar">
+                    <h3>Sidebar</h3>
+                    <p>Name</p>
+                    <p>Age</p>
+                    <p>Email</p>
+                </div>
+            );
+        }
+
+        function Content() {
+            return (
+                <div className="content">
+                    <h3>Content</h3>
+                    <h3>Content</h3>
+                </div>
+            );
+        }
+
+        function Footer() {
+            return (
+                <div className="footer">
+                    <h3>Footer</h3>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div className="container">
+
+                    <Header />
+
+                    <div className="main">
+                        <Side />
+                        <Content />
+                    </div>
+
+                    <Footer />
+
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById("rout")
+        );
+
+        root.render(<App />);
+
+    </script>
+
+
+
+</body>

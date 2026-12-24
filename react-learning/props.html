@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React using CDN</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- <style>
+        .header {
+            background-color: #dceaff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 10px;
+            font-family: sans-serif;
+            font-weight: 100;
+        }
+    </style> -->
+
+</head>
+
+<body>
+    <div id="rout"></div>
+
+    <script type="text/babel">
+        // function Shubham(props) {
+        //     return <div className="header">
+        //         <h2>Name: {props.name}</h2>
+        //         <h2>Age: {props.age}</h2>
+        //         <h2>Email: {props.email}</h2>
+        //     </div>
+        // }
+
+        // function App() {
+        //     return <div className="container">
+        //         <Shubham name="Shubham Raut" age="33" email="shubham@gmail.com" />
+
+        //     </div>
+        // }
+        function App() {
+
+            function hello() {
+                alert("Hello Shyam!");
+            }
+
+            return (
+                <button onClick={hello}>
+                    Click Me
+                </button>
+            );
+
+        }
+
+        const night = ReactDOM.createRoot(document.getElementById("rout"));
+
+        night.render(<App />);
+    </script>
+
+
+
+
+
+
+
+
+</body>
