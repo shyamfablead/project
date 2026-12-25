@@ -63,25 +63,71 @@
 
         // }
 
+        // function App() {
+
+        //     const [name, setName] = React.useState("");
+
+        //     function handleChange(event) {
+        //         setName(event.target.value);
+        //     }
+
+        //     return (
+        //         <div>
+        //             <input
+        //                 type="text"
+        //                 onChange={handleChange}
+        //                 placeholder="Enter your name"
+        //             />
+
+        //             <p>{name}</p>
+        //         </div>
+        //     );
+        // }
+
+        function reducer(state, action) {
+
+            switch (action.type) {
+
+                case "increase":
+                    return state + 1;
+
+                case "decrease":
+                    return state - 1;
+
+                case "reset":
+                    return 0;
+
+                default:
+                    return state;
+
+            }
+
+        }
+
         function App() {
 
-            const [name, setName] = React.useState("");
-
-            function handleChange(event) {
-                setName(event.target.value);
-            }
+            const [count, dispatch] = React.useReducer(reducer, 0);
 
             return (
                 <div>
-                    <input
-                        type="text"
-                        onChange={handleChange}
-                        placeholder="Enter your name"
-                    />
 
-                    <p>{name}</p>
+                    <h1>Counter: {count}</h1>
+
+                    <button onClick={() => dispatch({ type: "increase" })}>
+                        Increase
+                    </button>
+
+                    <button onClick={() => dispatch({ type: "decrease" })}>
+                        Decrease
+                    </button>
+
+                    <button onClick={() => dispatch({ type: "reset" })}>
+                        Reset
+                    </button>
+
                 </div>
             );
+
         }
 
         const night = ReactDOM.createRoot(document.getElementById("rout"));
@@ -89,4 +135,5 @@
         night.render(<App />);
     </script>
 </body>
+
 </html>
