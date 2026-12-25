@@ -10,7 +10,7 @@
 
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-    <!-- <style>
+    <style>
         .header {
             background-color: #dceaff;
             padding: 15px;
@@ -27,7 +27,7 @@
             font-family: sans-serif;
             font-weight: 100;
         }
-    </style> -->
+    </style>
 
 </head>
 
@@ -49,30 +49,44 @@
 
         //     </div>
         // }
+        // function App() {
+
+        //     function hello() {
+        //         alert("Hello Shyam!");
+        //     }
+
+        //     return (
+        //         <button onClick={hello}>
+        //             Click Me
+        //         </button>
+        //     );
+
+        // }
+
         function App() {
 
-            function hello() {
-                alert("Hello Shyam!");
+            const [name, setName] = React.useState("");
+
+            function handleChange(event) {
+                setName(event.target.value);
             }
 
             return (
-                <button onClick={hello}>
-                    Click Me
-                </button>
-            );
+                <div>
+                    <input
+                        type="text"
+                        onChange={handleChange}
+                        placeholder="Enter your name"
+                    />
 
+                    <p>{name}</p>
+                </div>
+            );
         }
 
         const night = ReactDOM.createRoot(document.getElementById("rout"));
 
         night.render(<App />);
     </script>
-
-
-
-
-
-
-
-
 </body>
+</html>

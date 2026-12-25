@@ -4,31 +4,29 @@
 <head>
     <title>My First React App</title>
 
-    <script type="importmap">
-    {
-        "imports": {
-            "react": "https://esm.sh/react@19.0.0",
-            "react-dom/client": "https://esm.sh/react-dom@19.0.0/client"
-        }
-    }
-    </script>
+    <!-- React library -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <!-- React DOM library -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel library for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
 </head>
 
 <body>
 
     <div id="root"></div>
 
-    <script type="module">
-
-        import React, { useState } from "react";
-        import { createRoot } from "react-dom/client";
+    <script type="text/babel">
 
         // Student Component
         function Student(props) {
-            return React.createElement(
-                "h2",
-                null,
-                "Student Name: " + props.name
+            return (
+                <h2>
+                    Student Name: {props.name}
+                </h2>
             );
         }
 
@@ -36,36 +34,33 @@
         function App() {
 
             // useState
-            const [count, setCount] = useState(0);
+            const [count, setCount] = React.useState(0);
 
-            return React.createElement(
-                React.Fragment,
-                null,
+            return (
+                <>
 
-                React.createElement(Student, { name: "Shyam" }),
-                React.createElement(Student, { name: "Rahul" }),
-                React.createElement(Student, { name: "Amit" }),
+                    <Student name="Shyam" />
+                    <Student name="Rahul" />
+                    <Student name="Amit" />
 
-                React.createElement("h1", null, "Counter: " + count),
+                    <h1>Counter: {count}</h1>
 
-                React.createElement(
-                    "button",
-                    { onClick: () => setCount(count + 1) },
-                    "Increase"
-                ),
+                    <button onClick={() => setCount(count + 1)}>
+                        Increase
+                    </button>
 
-                React.createElement(
-                    "button",
-                    { onClick: () => setCount(count - 1) },
-                    "Decrease"
-                )
+                    <button onClick={() => setCount(count - 1)}>
+                        Decrease
+                    </button>
+
+                </>
             );
         }
 
         // Display App
-        const root = createRoot(document.getElementById("root"));
+        const root = ReactDOM.createRoot(document.getElementById("root"));
 
-        root.render(React.createElement(App));
+        root.render(<App />);
 
     </script>
 
