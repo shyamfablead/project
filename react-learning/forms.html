@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Todo List</title>
+
+    <!-- React library -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <!-- React DOM library -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel library -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+    <div id="see"></div>
+
+    <script type="text/babel">
+
+        function App() {
+
+            const [text, setText] = React.useState('');
+            const [todos, setTodos] = React.useState([]);
+
+            // Add Todo
+            function handleSubmit(e) {
+
+                e.preventDefault();
+
+                if (!text.trim()) return;
+
+                setTodos([
+                    ...todos,
+                    {
+                        id: crypto.randomUUID(),
+                        title: text
+                    }
+                ]);
+
+                setText('');
+            }
+
+            // Delete Todo
+            function remove(id) {
+
+                setTodos(todos.filter(t => t.id !== id));
+
+            }
+
+            return (
+                <>
+                    <h1>Todo List</h1>
+
+                    <form onSubmit={handleSubmit}>
+
+                        <input
+                            type="text"
+                            value={text}
+                            onChange={e => setText(e.target.value)}
+                            placeholder="Enter your task"
+                        />
+
+                        <button type="submit">Add</button>
+
+                    </form>
+
+                    <ul>
+
+                        {todos.map(t => (
+                            <li key={t.id}>
+
+                                {t.title}
+
+                                <button onClick={() => remove(t.id)}>
+                                    Delete
+                                </button>
+
+                            </li>
+                        ))}
+
+                    </ul>
+
+                </>
+            );
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById("see")
+        );
+
+        root.render(<App />);
+
+    </script>
+
+</body>
+</html>
