@@ -68,21 +68,23 @@
 
                     </form>
 
-                    <ul>
+                    <ol>
 
                         {todos.map(t => (
                             <li key={t.id}>
 
                                 {t.title}
+                                {t.id}
 
                                 <button onClick={() => remove(t.id)}>
                                     Delete
-                                </button>
+                                    </button>
 
                             </li>
                         ))}
 
-                    </ul>
+                    </ol>
+                    
 
                 </>
             );
