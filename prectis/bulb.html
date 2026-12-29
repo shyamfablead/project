@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ON OFF Bulb</title>
+
+    <!-- React CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <!-- React DOM CDN -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel CDN -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        button {
+            cursor: pointer;
+            margin: 0 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        function App() {
+
+            const [bulb, setBulb] = React.useState(false);
+
+            return (
+                <div>
+
+                    <h3>Bulb</h3>
+
+                    <img src={bulb ? "https://www.w3schools.com/js/pic_bulbon.gif" : "https://www.w3schools.com/js/pic_bulboff.gif"} />
+
+                    <br /><br />
+
+                    <button onClick={() => setBulb(true)}>ON</button>
+
+                    <button onClick={() => setBulb(false)}>Off</button>
+
+                </div>
+            )
+
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById('root')
+        );
+
+        root.render(<App />);
+
+    </script>
+
+</body>
+</html>

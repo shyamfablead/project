@@ -1,3 +1,93 @@
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Login Form</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        function Login() {
+
+            const [email, setEmail] = React.useState('');
+            const [password, setPassword] = React.useState('');
+
+            // const ready = email.includes('@') && password.length >= 8;
+
+            function handleSubmit(e) {
+
+                e.preventDefault();
+
+
+                if (!email.includes('@') || password.length < 8) {
+
+                    alert("Please enter valid information");
+
+                } else {
+
+                    alert('Logging in ' + email);
+
+                }
+
+            }
+
+            return (
+
+                <form onSubmit={handleSubmit}>
+
+                    <h1>Login Form</h1>
+
+                    <input
+                        type="email"
+                        placeholder="exp@gmail.com"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                    />
+
+                    <br /><br />
+
+                    <input
+                        type="password"
+                        placeholder="Password more than 8"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                    />
+
+                    <br /><br />
+
+                    <button type="submit">
+                        Log in
+                    </button>
+
+                </form>
+
+            );
+
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById('root')
+        );
+
+        root.render(<Login />);
+
+    </script>
+
+</body>
+
+</html> -->
+
 
 <!DOCTYPE html>
 <html>

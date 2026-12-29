@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>name print</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+    <div id="nameprint"></div>
+
+    <script type="text/babel">
+        function App() {
+
+            const [name, setName] = React.useState('');
+            const [dos, setDos] = React.useState([]);
+
+
+
+            function nameType(e) {
+
+                e.preventDefault();
+
+                if (!name.trim()) {
+                    alert("Enter Your Name");
+                    return;
+                }
+
+                setDos([
+                    ...dos,
+                    {
+                        id: crypto.randomUUID(),
+                        title: name
+                    }
+                ]);
+
+                setName('');
+            }
+
+            return (
+                <div>
+
+                    <form onSubmit={nameType}>
+                        <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Entar Your Name" />
+                        <button type="submit">submit</button>
+                    </form>
+
+                        {dos.map(n => (
+                            
+                            <p key={n.id}>
+
+                                {n.title}
+
+                            </p>
+                        ))}
+
+                </div>
+            )
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById('nameprint')
+        );
+
+        root.render(<App />);
+    </script>
+
+
+
+</body>
+
+</html>

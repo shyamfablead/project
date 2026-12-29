@@ -170,3 +170,7 @@ Route::get('/user/{id}', [NoteController::class, 'show']);
 
 Route::get('/notes', [NoteController::class, 'index'])
     ->name('notes.index');
+
+Route::get('/react', function () {
+    return view('react');
+});
