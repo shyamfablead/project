@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>useMemo Student Search</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App() {
+
+    const [search, setSearch] = React.useState("");
+
+    const [count, setCount] = React.useState(0);
+
+    const students = [
+        "Shyam",
+        "Rahul",
+        "Amit",
+        "Priya",
+        "Neha"
+    ];
+
+    const filteredStudents = React.useMemo(() => {
+
+        console.log("Filtering students...");
+
+        return students.filter(student =>
+            student.toLowerCase().includes(search)
+        );
+
+    }, [search]);
+
+    return (
+        <div>
+
+            <h1>Student Search</h1>
+
+            <input
+                type="text"
+                placeholder="Search student"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <h2>Students:</h2>
+
+            {filteredStudents.map(student => (
+                <p key={student}>{student}</p>
+            ))}
+
+            <hr />
+
+            <h2>Counter: {count}</h2>
+
+            <button onClick={() => setCount(count + 1)}>
+                Increase Count
+            </button>
+
+        </div>
+    );
+
+}
+
+const root = ReactDOM.createRoot(
+    document.getElementById("root")
+);
+
+root.render(<App />);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>React Counter App</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+
+        .count {
+            font-size: 55px;
+            font-weight: bold;
+            color: #1e293b;
+            margin: 25px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .increase {
+            background: #16a34a;
+        }
+
+        .increase:hover {
+            background: #15803d;
+        }
+
+        .decrease {
+            background: #dc2626;
+        }
+
+        .decrease:hover {
+            background: #b91c1c;
+        }
+
+        .reset {
+            background: #2563eb;
+        }
+
+        .reset:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            color: #dc2626;
+            background: #fee2e2;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .success {
+            color: #15803d;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .info {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        function App() {
+
+
+            const [count, setCount] = React.useState(0);
+
+            const [error, setError] = React.useState('');
+
+            React.useEffect(() => {
+
+                console.log("Count changed:", count);
+
+            }, [count]);
+
+            function increase() {
+
+                setCount(prevCount => prevCount + 1);
+
+                setError('');
+
+            }
+
+            function decrease() {
+
+                if (count <= 0) {
+
+                    setError("Count cannot be less than zero!");
+
+                    return;
+
+                }
+
+                setCount(prevCount => prevCount - 1);
+
+                setError('');
+
+            }
+
+            function reset() {
+
+                setCount(0);
+
+                setError('');
+
+            }
+
+            return (
+
+                <div className="container">
+
+                    <h1>React Counter App</h1>
+
+                    <p>Current Count</p>
+
+                    <div className="count">
+                        {count}
+                    </div>
+
+                    <div className="buttons">
+
+                        <button
+                            className="increase"
+                            onClick={increase}
+                        >
+                            Increase +
+                        </button>
+
+                        <button
+                            className="decrease"
+                            onClick={decrease}
+                        >
+                            Decrease -
+                        </button>
+
+                        <button
+                            className="reset"
+                            onClick={reset}
+                        >
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <p className="info">
+                        Open browser console (F12) to see useEffect output.
+                    </p>
+
+                </div>
+
+            );
+
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById('root')
+        );
+
+        root.render(<App />);
+
+    </script>
+
+</body>
+
+</html>

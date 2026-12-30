@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Like Button</title>
+
+    <!-- React library -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <!-- React DOM library -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel library -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+    <div id="see"></div>
+
+    <script type="text/babel">
+
+        function LikeButton() {
+
+            const [liked, setLiked] = React.useState();
+
+            return (
+                <button onClick={() => setLiked(!liked)}>
+                    {liked ? '❤️' : '🤍'} {liked ? 101 : 100}
+                </button>
+            );
+        }
+
+        const root = ReactDOM.createRoot(
+            document.getElementById("see")
+        );
+
+        root.render(<LikeButton />);
+
+    </script>
+
+</body>
+</html>

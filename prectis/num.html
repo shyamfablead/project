@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>button</title>
+
+    <!-- React library -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+    <!-- React DOM library -->
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel library -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        function App() {
+            
+            const [num, setNum] = React.useState(0);
+
+            return (
+                <div>
+                    <p>{num}</p>
+
+                    <button onClick = {() => setNum(num + 1)}> Add </button>
+
+                    <button onClick = {() => setNum(num - 1)}> Less </button>
+
+                    <button onClick = {() => setNum(0)}> Relode </button>
+                </div>
+            );
+        }
+
+        const rot = ReactDOM.createRoot(document.getElementById('root'));
+
+        rot.render(<App />);
+
+    </script>
+
+
+
+</body>
+
+</html>
