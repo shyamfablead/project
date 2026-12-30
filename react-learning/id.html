@@ -1,17 +1,128 @@
+
 <!DOCTYPE html>
 <html>
 
 <head>
-    <title>React Random UUID Example</title>
 
-    <!-- React CDN -->
+    <title>React Student Management</title>
+    
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-
-    <!-- React DOM CDN -->
+    
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-
-    <!-- Babel CDN -->
+    
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        h2 {
+            color: #334155;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .student-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .student-card h3 {
+            color: #1e293b;
+            margin: 0 0 10px;
+        }
+
+        .student-card p {
+            color: #64748b;
+            font-size: 13px;
+            word-break: break-all;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            padding: 8px 15px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #94a3b8;
+            padding: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .input-box {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+    </style>
 
 </head>
 
@@ -36,7 +147,7 @@
 
                 const newStudent = {
                     id: crypto.randomUUID(),
-                    name: name
+                    name: name.trim()
                 };
 
                 setStudents([...students, newStudent]);
@@ -47,52 +158,65 @@
             function deleteStudent(id) {
 
                 setStudents(
-                    students.filter(student => student.id !== id)
+                    students.filter(n => n.id !== id)
                 );
 
             }
 
             return (
-                <div>
+
+                <div className="container">
 
                     <h1>Student Management</h1>
 
-                    <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Enter student name"
-                    />
+                    <div className="input-box">
 
-                    <button onClick={addStudent}>
-                        Add Student
-                    </button>
+                        <input
+                            type="text"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Enter student name"
+                        />
 
-                    <h2>Student List</h2>
+                        <button onClick={addStudent}>
+                            Add Student
+                        </button>
 
-                    {students.map((student) => (
+                    </div>
 
-                        <div key={student.id}>
+                    <h2>Student List ({students.length})</h2>
 
-                            <h3>
-                                {student.name}
-                            </h3>
+                    {students.length === 0 ? (
 
-                            <p>
-                                ID: {student.id}
-                            </p>
+                        <p className="empty-message">
+                            No students found. Add your first student!
+                        </p>
 
-                            <button onClick={() => deleteStudent(student.id)}>
-                                Delete
-                            </button>
+                    ) : (
 
-                            <hr />
+                        students.map(n => (
 
-                        </div>
+                            <div className="student-card" key={n.id}>
 
-                    ))}
+                                <h3>{n.name}</h3>
+
+                                <p>ID: {n.id}</p>
+
+                                <button
+                                    className="delete-btn"
+                                    onClick={() => deleteStudent(n.id)}
+                                >
+                                    Delete
+                                </button>
+
+                            </div>
+
+                        ))
+
+                    )}
 
                 </div>
+
             );
 
         }
