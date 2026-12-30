@@ -141,7 +141,6 @@
             const [user, setUser] = React.useState([]);
             const [error, setError] = React.useState('');
 
-            // Add User
             function formFile(e) {
 
                 e.preventDefault();
@@ -168,7 +167,6 @@
 
             }
 
-            // Delete User
             function deleteUser(id) {
 
                 setUser(prevUser =>
@@ -183,7 +181,6 @@
 
                     <h1>User Management</h1>
 
-                    {/* Add User Form */}
 
                     <form onSubmit={formFile}>
 
@@ -203,7 +200,6 @@
 
                     </form>
 
-                    {/* Error Message */}
 
                     {error && (
                         <p className="error">
@@ -211,7 +207,6 @@
                         </p>
                     )}
 
-                    {/* Display User List */}
 
                     <ul>
 
